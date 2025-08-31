@@ -1,0 +1,25 @@
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "✅ My Topup Site is Running on Render!"
+
+@app.route('/topup', methods=['POST'])
+def topup():
+    data = request.json
+    mobile = data.get("mobile")
+    amount = data.get("amount")
+    
+    if not mobile or not amount:
+        return jsonify({"success": False, "message": "❌ Mobile & Amount required"}), 400
+    
+    # এখানে আসল টপ-আপ API কানেক্ট করতে হবে
+    return jsonify({
+        "success": True,
+        "message": f"✅ Top-up request submitted for {mobile} of ৳{amount}"
+    })
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
